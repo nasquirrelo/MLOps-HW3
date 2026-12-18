@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.8, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_reindex.py::test_reindex_removes_old_version PASSED           [100%]
+
+============================== 1 passed in 0.97s ===============================

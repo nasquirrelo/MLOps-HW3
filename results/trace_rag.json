@@ -1,0 +1,163 @@
+{
+    "request_id": "1500f662a33843c0a4adcad9d4c6825d",
+    "dialog_id": "demo-alice-2",
+    "config_name": "baseline",
+    "status": "completed",
+    "started_at": "2026-12-18T17:04:19.765966+00:00",
+    "finished_at": "2026-12-18T17:05:30.046005+00:00",
+    "ttft_ms": 65891.20921499853,
+    "duration_ms": 68909.81905999979,
+    "error": null,
+    "trace": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "tools": [
+            {
+                "name": "search_knowledge",
+                "result": {
+                    "sources": [
+                        {
+                            "title": "Размер загружаемого файла",
+                            "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                            "version": 2,
+                            "chunk_id": 0,
+                            "document_id": "upload_limits"
+                        },
+                        {
+                            "title": "Версии файлов",
+                            "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                            "version": 1,
+                            "chunk_id": 0,
+                            "document_id": "version_history"
+                        },
+                        {
+                            "title": "Квота организации",
+                            "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                            "version": 1,
+                            "chunk_id": 0,
+                            "document_id": "storage_quota"
+                        }
+                    ],
+                    "blocked_note": false
+                },
+                "arguments": {
+                    "query": "Какой максимальный размер файла на тарифе Team?"
+                },
+                "retrieved": [
+                    {
+                        "score": 0.7496411949610011,
+                        "version": 2,
+                        "filtered": false,
+                        "similarity": 0.7496411949610011,
+                        "document_id": "upload_limits"
+                    },
+                    {
+                        "score": 0.6872300692063541,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.6872300692063541,
+                        "document_id": "version_history"
+                    },
+                    {
+                        "score": 0.619019627571106,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.619019627571106,
+                        "document_id": "storage_quota"
+                    },
+                    {
+                        "score": 0.5363442578110551,
+                        "version": 2,
+                        "filtered": false,
+                        "similarity": 0.5363442578110551,
+                        "document_id": "api_limits"
+                    },
+                    {
+                        "score": 0.5340388417243958,
+                        "version": 2,
+                        "filtered": false,
+                        "similarity": 0.5340388417243958,
+                        "document_id": "deleted_retention"
+                    },
+                    {
+                        "score": 0.49926480650901794,
+                        "version": 2,
+                        "filtered": false,
+                        "similarity": 0.49926480650901794,
+                        "document_id": "public_links"
+                    },
+                    {
+                        "score": 0.4523851601847919,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.4523851601847919,
+                        "document_id": "billing"
+                    },
+                    {
+                        "score": 0.4500124484293202,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.4500124484293202,
+                        "document_id": "account_security"
+                    },
+                    {
+                        "score": 0.4364550709724426,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.4364550709724426,
+                        "document_id": "roles"
+                    },
+                    {
+                        "score": 0.4144791066646576,
+                        "version": 1,
+                        "filtered": false,
+                        "similarity": 0.4144791066646576,
+                        "document_id": "service_incidents"
+                    }
+                ]
+            },
+            {
+                "name": "get_account",
+                "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480,
+                    "storage_limit_gib": 500
+                },
+                "arguments": {},
+                "http_status": 200
+            }
+        ],
+        "sources": [
+            {
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits"
+            },
+            {
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history"
+            },
+            {
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota"
+            }
+        ],
+        "memories": [],
+        "raw_plan": "{\"tools\": [{\"name\": \"get_account\", \"arguments\": {}}]}",
+        "llm_config": {
+            "model": "qwen2.5:3b-instruct-q4_K_M",
+            "num_ctx": 4096,
+            "temperature": 0.0,
+            "max_tool_calls": 5,
+            "timeout_seconds": 120,
+            "max_answer_tokens": 384,
+            "max_decision_tokens": 256
+        },
+        "config_name": "baseline",
+        "prompt_version": "199eb6fb7d60"
+    }
+}

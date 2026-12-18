@@ -1,0 +1,9 @@
+{
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "temperature": 0.0,
+  "num_ctx": 4096,
+  "max_answer_tokens": 384,
+  "max_decision_tokens": 256,
+  "max_tool_calls": 5,
+  "timeout_seconds": 120
+}

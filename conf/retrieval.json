@@ -1,0 +1,12 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "chunk_size": 500,
+  "candidate_pool": 10,
+  "top_k": 3,
+  "baseline": {
+    "lexical_weight": 0.0
+  },
+  "candidate": {
+    "lexical_weight": 0.25
+  }
+}

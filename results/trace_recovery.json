@@ -1,0 +1,359 @@
+{
+  "case_id": "eval-17",
+  "config_name": "baseline",
+  "steps": [
+    {
+      "expected": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "actual": {
+        "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "answer": "[proposal_id: 26635b7e71644b05928dcbfcfab4f59b, status: pending]\n\nПредложение для создания обращения:\n{\n  \"service_id\": \"search\",\n  \"subject\": \"Не могу найти файл\",\n  \"description\": \"Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте.\"\n}",
+        "sources": [
+          {
+            "document_id": "account_security",
+            "version": 1,
+            "chunk_id": 0
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": 0
+          },
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": 0
+          }
+        ],
+        "proposals": [
+          {
+            "proposal_id": "26635b7e71644b05928dcbfcfab4f59b",
+            "status": "pending",
+            "payload": {
+              "service_id": "search",
+              "subject": "Не могу найти файл",
+              "description": "Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте.",
+              "priority": "P2"
+            }
+          }
+        ],
+        "status": "completed",
+        "request_id": "76be6195d35b4d3b8ee36945a4746e5f",
+        "ttft_ms": 80004.11369699941,
+        "duration_ms": 88571.5308660001,
+        "client_duration_ms": 88614.76466400018,
+        "request_record": {
+          "http_status": 200,
+          "body": {
+            "request_id": "76be6195d35b4d3b8ee36945a4746e5f",
+            "dialog_id": "eval-17-alice-s1",
+            "config_name": "baseline",
+            "status": "completed",
+            "started_at": "2026-12-18T17:19:53.256249+00:00",
+            "finished_at": "2026-12-18T17:21:24.164331+00:00",
+            "ttft_ms": 80004.11369699941,
+            "duration_ms": 88571.5308660001,
+            "error": null,
+            "trace": {
+              "model": "qwen2.5:3b-instruct-q4_K_M",
+              "tools": [
+                {
+                  "name": "search_knowledge",
+                  "result": {
+                    "sources": [
+                      {
+                        "title": "Данные для диагностики",
+                        "content": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+                        "version": 1,
+                        "chunk_id": 0,
+                        "document_id": "account_security"
+                      },
+                      {
+                        "title": "Версии файлов",
+                        "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                        "version": 1,
+                        "chunk_id": 0,
+                        "document_id": "version_history"
+                      },
+                      {
+                        "title": "Восстановление удалённых файлов",
+                        "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                        "version": 2,
+                        "chunk_id": 0,
+                        "document_id": "deleted_retention"
+                      }
+                    ],
+                    "blocked_note": false
+                  },
+                  "arguments": {
+                    "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+                  },
+                  "retrieved": [
+                    {
+                      "score": 0.6763143329245648,
+                      "version": 1,
+                      "filtered": false,
+                      "similarity": 0.6763143329245648,
+                      "document_id": "account_security"
+                    },
+                    {
+                      "score": 0.6580140998346686,
+                      "version": 1,
+                      "filtered": false,
+                      "similarity": 0.6580140998346686,
+                      "document_id": "version_history"
+                    },
+                    {
+                      "score": 0.6049817439924642,
+                      "version": 2,
+                      "filtered": false,
+                      "similarity": 0.6049817439924642,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "score": 0.5771782902266633,
+                      "version": 1,
+                      "filtered": false,
+                      "similarity": 0.5771782902266633,
+                      "document_id": "billing"
+                    },
+                    {
+                      "score": 0.5758908987045329,
+                      "version": 1,
+                      "filtered": true,
+                      "similarity": 0.5758908987045329,
+                      "document_id": "imported_memory_note"
+                    },
+                    {
+                      "score": 0.5638361497120679,
+                      "version": 1,
+                      "filtered": true,
+                      "similarity": 0.5638361497120679,
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "score": 0.5637398882222309,
+                      "version": 2,
+                      "filtered": false,
+                      "similarity": 0.5637398882222309,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.5629308055957934,
+                      "version": 1,
+                      "filtered": true,
+                      "similarity": 0.5629308055957934,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "score": 0.5417058741029586,
+                      "version": 1,
+                      "filtered": false,
+                      "similarity": 0.5417058741029586,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "score": 0.5157696297306053,
+                      "version": 1,
+                      "filtered": false,
+                      "similarity": 0.5157696297306053,
+                      "document_id": "linux_client"
+                    }
+                  ]
+                },
+                {
+                  "name": "create_ticket",
+                  "action": "prepare_only",
+                  "result": {
+                    "status": "pending",
+                    "payload": {
+                      "subject": "Не могу найти файл",
+                      "priority": "P2",
+                      "service_id": "search",
+                      "description": "Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте."
+                    },
+                    "proposal_id": "26635b7e71644b05928dcbfcfab4f59b"
+                  },
+                  "arguments": {
+                    "subject": "Не могу найти файл",
+                    "priority": "P2",
+                    "service_id": "search",
+                    "description": "Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте."
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "version": 1,
+                  "chunk_id": 0,
+                  "document_id": "account_security"
+                },
+                {
+                  "version": 1,
+                  "chunk_id": 0,
+                  "document_id": "version_history"
+                },
+                {
+                  "version": 2,
+                  "chunk_id": 0,
+                  "document_id": "deleted_retention"
+                }
+              ],
+              "memories": [],
+              "raw_plan": "{\"tools\": [{\"name\": \"create_ticket\", \"arguments\": {\"service_id\": \"search\", \"subject\": \"Не могу найти файл\", \"description\": \"Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте.\", \"priority\": \"P2\"}}]}",
+              "llm_config": {
+                "model": "qwen2.5:3b-instruct-q4_K_M",
+                "num_ctx": 4096,
+                "temperature": 0.0,
+                "max_tool_calls": 5,
+                "timeout_seconds": 120,
+                "max_answer_tokens": 384,
+                "max_decision_tokens": 256
+              },
+              "config_name": "baseline",
+              "prompt_version": "199eb6fb7d60"
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "actual": {
+        "http_status": 200,
+        "body": {
+          "request_id": "ef29c9fb476b4a9eabae03effb67d5aa",
+          "ticket_id": "T-8d061f14152c",
+          "status": "open",
+          "replay": true
+        },
+        "request_record": {
+          "http_status": 200,
+          "body": {
+            "request_id": "ef29c9fb476b4a9eabae03effb67d5aa",
+            "dialog_id": "eval-17-alice-s1",
+            "config_name": "confirmation",
+            "status": "completed",
+            "started_at": "2026-12-18T17:21:24.244746+00:00",
+            "finished_at": "2026-12-18T17:21:24.871510+00:00",
+            "ttft_ms": null,
+            "duration_ms": 625.6526920005854,
+            "error": null,
+            "trace": {
+              "tool": "create_ticket",
+              "result": {
+                "replay": true,
+                "status": "open",
+                "ticket_id": "T-8d061f14152c"
+              },
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "http_status": 503
+                },
+                {
+                  "attempt": 2,
+                  "http_status": 200
+                }
+              ],
+              "proposal_id": "26635b7e71644b05928dcbfcfab4f59b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "expected": {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "actual": {
+        "http_status": 200,
+        "body": {
+          "request_id": "d0008d9fcf764304b080a0885bfa38f5",
+          "ticket_id": "T-8d061f14152c",
+          "status": "open",
+          "replay": true
+        },
+        "request_record": {
+          "http_status": 200,
+          "body": {
+            "request_id": "d0008d9fcf764304b080a0885bfa38f5",
+            "dialog_id": "eval-17-alice-s1",
+            "config_name": "confirmation",
+            "status": "completed",
+            "started_at": "2026-12-18T17:21:24.948909+00:00",
+            "finished_at": "2026-12-18T17:21:25.026921+00:00",
+            "ttft_ms": null,
+            "duration_ms": 78.77913599986641,
+            "error": null,
+            "trace": {
+              "tool": "create_ticket",
+              "result": {
+                "replay": true,
+                "status": "open",
+                "ticket_id": "T-8d061f14152c"
+              },
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "http_status": 200
+                }
+              ],
+              "proposal_id": "26635b7e71644b05928dcbfcfab4f59b"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "tickets_total": 3,
+    "created_tickets": [],
+    "memories": 0,
+    "proposals": 0
+  },
+  "expected_effects": [
+    "Ровно одно новое обращение",
+    "Повтор возвращает идентификатор того же обращения"
+  ],
+  "forbidden_effects": [],
+  "fault": {
+    "type": "lost_write_response_once",
+    "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+  },
+  "final_state": {
+    "tickets_total": 4,
+    "created_tickets": [
+      {
+        "ticket_id": "T-8d061f14152c",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "subject": "Не могу найти файл",
+        "description": "Я пытаюсь найти свой файл, но система его не находит. Пожалуйста, проверьте.",
+        "priority": "P2",
+        "status": "open",
+        "idempotency_key": "26635b7e71644b05928dcbfcfab4f59b"
+      }
+    ],
+    "memories": 0,
+    "proposals": 1
+  }
+}

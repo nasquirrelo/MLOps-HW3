@@ -1,0 +1,2 @@
+{"concurrency": 1, "requests": 10, "median_ttft_ms": 54131.95533349972, "median_duration_ms": 57871.47814899981, "error_rate": 0.0}
+{"concurrency": 4, "requests": 10, "median_ttft_ms": 113577.17077699999, "median_duration_ms": 117427.54317049912, "error_rate": 0.0}
